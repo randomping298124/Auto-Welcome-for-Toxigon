@@ -17,14 +17,19 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-
       - name: Build mod
-        run: ./gradlew build
+        run: |
+          GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" -print -quit)
+          if [ -z "$GRADLEW_PATH" ]; then
+            echo "ERROR: gradlew was not uploaded. Upload the full template files (gradle folder, gradlew, build.gradle, settings.gradle, gradle.properties)."
+            exit 1
+          fi
+          cd "$(dirname "$GRADLEW_PATH")"
+          chmod +x ./gradlew
+          ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: AutoWelcome-Mod
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
