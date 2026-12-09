@@ -13,12 +13,12 @@
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/auto-welcome-for-toxigon/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.toxigo.AutoWelcomeForToxigon"
-		]
-	},
+	"environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.toxigo.AutoWelcomeClient"
+    ]
+  },
 	"mixins": [
 		"auto-welcome-for-toxigon.mixins.json"
 	],
